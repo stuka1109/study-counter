@@ -253,7 +253,11 @@
                 initDayData(); refreshUI();
             });
 
-            setInterval(() => { checkDateChange(); updateClock(); }, 1000);
+            // 1秒ごとの時計更新
+            setInterval(updateClock, 1000);
+            // 5分（300,000ミリ秒）ごとの日付チェック
+            setInterval(checkDateChange, 300000);
+
             document.getElementById('task-title').addEventListener('keypress', (e) => { if (e.key === 'Enter') addNewTask(); });
 
             const updateTimeFromSelect = () => {
